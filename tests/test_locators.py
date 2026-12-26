@@ -2,18 +2,39 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.login_page import LoginPage as Login
+import pytest
+import allure
 
 URL = "https://the-internet.herokuapp.com/dynamic_loading/1"
 FINISH = (By.CSS_SELECTOR, "#finish h4")
 
+@pytest.mark.smoke
 def test_login_page_elements(driver):
     driver.get(Login.url)
-    for field in (Login.username, Login.password, Login.submit):
-        assert driver.find_element(*field).is_displayed(), field
-    # Тип кнопки сохраняется при переводе подписи.
-    button = driver.find_element(*Login.submit)
-    assert button == driver.find_element(*Login.label)
 
+    try:
+        for field in (
+            Login.username,
+            Login.password,
+            Login.submit
+        ):
+            assert driver.find_element(
+                *field
+            ).is_displayed(), field
+
+        button = driver.find_element(*Login.submit)
+
+        assert button == driver.find_element(*Login.label)
+
+    except Exception:
+        allure.attach(
+            driver.get_screenshot_as_png(),
+            name="failure-screenshot",
+            attachment_type=allure.attachment_type.PNG
+        )
+        raise
+
+@pytest.mark.smoke
 def test_dynamic_loading(driver):
     driver.get(URL)
     driver.find_element(By.CSS_SELECTOR, "#start button").click()
@@ -22,6 +43,7 @@ def test_dynamic_loading(driver):
     )
     assert message.text == "Hello World!"
 
+@pytest.mark.regression
 def test_implicit(driver):
     driver.implicitly_wait(3)
     driver.get(URL)

@@ -2,7 +2,9 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+import pytest
 
+@pytest.mark.regression
 def test_editor(driver):
     driver.get("https://the-internet.herokuapp.com/iframe")
     wait = WebDriverWait(driver, 25)

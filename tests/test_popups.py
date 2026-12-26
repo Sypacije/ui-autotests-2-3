@@ -1,9 +1,11 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+import pytest
 
 BASE = "https://the-internet.herokuapp.com"
 
+@pytest.mark.smoke
 def test_alert(driver):
     driver.get(BASE + "/javascript_alerts")
     driver.find_element(
@@ -16,6 +18,7 @@ def test_alert(driver):
     result = driver.find_element(By.ID, "result")
     assert result.text == "You successfully clicked an alert"
 
+@pytest.mark.regression
 def test_window(driver):
     driver.get(BASE + "/windows")
     original_window = driver.current_window_handle

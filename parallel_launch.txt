@@ -1,0 +1,28 @@
+(.venv) PS D:\Documents\ui-autotests-2-3> pytest -n 2 -v --junitxml=report-parallel.xml --alluredir=allure-results-parallel --clean-alluredir
+========================================================================================= test session starts ==========================================================================================
+platform win32 -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0 -- D:\Documents\ui-autotests-2-3\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Documents\ui-autotests-2-3
+configfile: pytest.ini
+testpaths: tests
+plugins: allure-pytest-2.16.2, xdist-3.9.0
+2 workers [7 items]
+scheduling tests via LoadScheduling
+
+tests/test_locators.py::test_login_page_elements
+tests/test_drag_drop.py::test_drag_drop
+[gw1] [ 14%] PASSED tests/test_locators.py::test_login_page_elements
+[gw0] [ 28%] PASSED tests/test_drag_drop.py::test_drag_drop
+tests/test_locators.py::test_dynamic_loading
+tests/test_frames.py::test_editor
+[gw0] [ 42%] PASSED tests/test_frames.py::test_editor
+tests/test_popups.py::test_alert
+[gw1] [ 57%] PASSED tests/test_locators.py::test_dynamic_loading
+[gw0] [ 71%] PASSED tests/test_popups.py::test_alert
+tests/test_locators.py::test_implicit
+tests/test_popups.py::test_window
+[gw1] [ 85%] PASSED tests/test_locators.py::test_implicit
+[gw0] [100%] PASSED tests/test_popups.py::test_window
+
+---------------------------------------------------------------- generated xml file: D:\Documents\ui-autotests-2-3\report-parallel.xml -----------------------------------------------------------------
+========================================================================================== 7 passed in 24.61s ==========================================================================================
